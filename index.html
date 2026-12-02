@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programme actualisé de français — Présentation Agent Multiplicateur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts : Plus Jakarta Sans, Inter & Patrick Hand (pour le style cahier de l'expérience) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Patrick Hand', 'cursive'],
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              violet: '#7C3AED',
+              pink: '#E86ED0',
+              pinkDark: '#C026D3',
+              mint: '#BCE3C5',
+              quebec: '#003DA5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Styles personnalisés pour le rendu studio Canva et les éléments graphiques */
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-hand {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    /* Animation fluide des diapositives */
+    .slide-enter {
+      animation: slideFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Papier quadrillé authentique pour la diapositive 9 (La guerre des tuques) */
+    .notebook-grid {
+      background-color: #ebf5fb;
+      background-image:
+        linear-gradient(to right, rgba(147, 197, 233, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(147, 197, 233, 0.45) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+
+    /* Effet ruban rose déchiré */
+    .torn-pink-banner {
+      background: linear-gradient(135deg, #f8bbd0 0%, #f48fb1 100%);
+      clip-path: polygon(0 0, 100% 0, 98% 82%, 72% 94%, 38% 88%, 0 98%);
+    }
+
+    /* Dégradé bas de page Québec pour la diapositive 8 */
+    .quebec-bottom-bar {
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(186, 230, 253, 0.65) 55%, rgba(125, 211, 252, 0.95) 100%);
+    }
+
+    /* Barre de défilement discrète */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 min-h-screen flex flex-col select-none sm:select-auto transition-colors duration-300" id="appBody">
+
+  <!-- ==================== BARRE SUPÉRIEURE STYLE CANVA PRO ==================== -->
+  <header class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 text-white px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 z-30 sticky top-0">
+    <!-- Gauche : Identité de la présentation -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-display font-extrabold text-white shadow-lg shrink-0">
+        FR
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h1 class="font-display font-bold text-sm sm:text-base truncate">Programme actualisé de français</h1>
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            Agent multiplicateur
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400 truncate" id="headerSlideSubtitle">Diapositive 1 sur 14 — Accueil</p>
+      </div>
+    </div>
+
+    <!-- Droite : Outils de présentation -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Bouton Notes d'animation -->
+      <button onclick="toggleSpeakerNotes()" id="btnSpeakerNotes" title="Afficher/Masquer les notes de l'agent multiplicateur"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="hidden sm:inline">Notes animateur</span>
+      </button>
+
+      <!-- Bouton Vue Grille (Toutes les pages) -->
+      <button onclick="toggleGridOverview()" id="btnGridOverview" title="Vue d'ensemble des diapositives"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="hidden sm:inline">Pages</span>
+      </button>
+
+      <!-- Bouton Thème Studio (Sombre / Clair) -->
+      <button onclick="toggleStudioTheme()" title="Changer l'ambiance du studio (Clair / Sombre)"
+        class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </button>
+
+      <!-- Bouton Plein écran -->
+      <button onclick="toggleFullscreen()" title="Mode plein écran (Touche F)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow flex items-center gap-1.5 transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <span class="hidden md:inline">Présenter</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== ZONE PRINCIPALE DE LA DIAPOSITIVE ==================== -->
+  <main class="flex-1 flex flex-col items-center justify-center p-2 sm:p-5 md:p-6 relative">
+    
+    <!-- Conteneur de la diapositive (Ratio 16:9 sur grand écran, fluide sur mobile) -->
+    <div id="slideStage" class="w-full max-w-[1220px] min-h-[540px] lg:aspect-[16/9] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.55)] border border-slate-200/80 overflow-hidden relative flex flex-col justify-between transition-all duration-300">
+      <!-- Le contenu dynamique de chaque diapositive est injecté ici -->
+      <div id="slideContent" class="w-full h-full flex-1 flex flex-col"></div>
+    </div>
+
+    <!-- Panneau des Notes de l'agent multiplicateur (Repliable) -->
+    <div id="speakerNotesPanel" class="hidden w-full max-w-[1220px] mt-3 bg-slate-800/95 border border-amber-500/40 rounded-2xl p-4 text-slate-100 shadow-xl backdrop-blur-md transition-all">
+      <div class="flex items-center justify-between mb-1.5">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">Repères de l'agent multiplicateur</span>
+          <span class="text-xs text-slate-400" id="notesSlideLabel">Diapositive 1</span>
+        </div>
+        <button onclick="toggleSpeakerNotes()" class="text-slate-400 hover:text-white text-xs px-2 py-1 rounded hover:bg-slate-700 cursor-pointer">Fermer ✕</button>
+      </div>
+      <p id="speakerNotesText" class="text-sm text-slate-200 leading-relaxed"></p>
+    </div>
+
+  </main>
+
+  <!-- ==================== BARRE DE NAVIGATION INFÉRIEURE ==================== -->
+  <footer class="bg-slate-950/90 backdrop-blur-md border-t border-slate-800 text-white px-3 sm:px-6 py-2.5 z-30">
+    <div class="max-w-[1220px] mx-auto flex items-center justify-between gap-3">
+      
+      <!-- Bouton Précédent -->
+      <button onclick="prevSlide()" id="btnPrev"
+        class="px-3 sm:px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Précédent</span>
+      </button>
+
+      <!-- Indicateurs de pages (Pilules cliquables) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 px-2 max-w-[60vw]" id="slideDotsContainer">
+        <!-- Généré dynamiquement -->
+      </div>
+
+      <!-- Bouton Suivant -->
+      <button onclick="nextSlide()" id="btnNext"
+        class="px-3 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-md transition cursor-pointer">
+        <span>Suivant</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MODALE VUE GRILLE DES DIAPOSITIVES ==================== -->
+  <div id="gridOverviewModal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex flex-col p-4 sm:p-8 overflow-y-auto">
+    <div class="max-w-6xl w-full mx-auto">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+        <div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Plan complet de la formation</h2>
+          <p class="text-slate-400 text-sm">Cliquez sur une diapositive pour y accéder directement</p>
+        </div>
+        <button onclick="toggleGridOverview()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold cursor-pointer">
+          Fermer ✕
+        </button>
+      </div>
+      <div id="gridCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Cartes miniatures injectées en JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE DÉTAILS INTERACTIFS (POUR LES SCHÉMAS) ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="closeDetailModal(event)">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-fadeIn" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <span id="detailModalBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700">Repère</span>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">✕</button>
+      </div>
+      <h3 id="detailModalTitle" class="font-display font-extrabold text-xl text-slate-900 mb-2"></h3>
+      <div id="detailModalBody" class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-2"></div>
+      <div class="mt-5 pt-4 border-t border-slate-100 flex justify-end">
+        <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">Compris</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIQUE JAVASCRIPT & CONTENU DES DIAPOSITIVES ==================== -->
+  <script>
+    // État global de l'application
+    let currentSlide = 0;
+    let isDarkStudio = true;
+    let showNotes = false;
+
+    // État du Vrai ou Faux (Slide 10)
+    const tfQuestions = [
+      {
+        id: 0,
+        statement: "Dans le programme actualisé, l'élève doit vivre au moins 5 expériences culturelles obligatoires.",
+        answer: true,
+        explanation: "Vrai ! Le programme prévoit 5 expériences culturelles obligatoires, vécues selon une démarche structurée (Avant, Pendant avec une intention, et Après), et non comme de simples activités isolées."
+      },
+      {
+        id: 1,
+        statement: "Une pièce de théâtre ou un numéro d'humour appartiennent uniquement à la catégorie « Discours » puisqu'ils sont joués sur scène.",
+        answer: false,
+        explanation: "Faux ! Une pièce de théâtre ou un numéro d'humour sont d'abord des « Textes » (supports écrits), même s'ils peuvent ensuite être oralisés ou récités. Le « Discours » désigne la production langagière orale spontanée (causerie, débat, discussion, improvisation)."
+      },
+      {
+        id: 2,
+        statement: "Il est tout à fait pertinent de réutiliser le même album jeunesse à différents moments de l'année avec une intention différente.",
+        answer: true,
+        explanation: "Vrai ! Aucune œuvre n'est « intouchable ». Réexploiter un album connu en modifiant l'intention de communication (par exemple : prédire, puis analyser les choix de l'auteur) approfondit la compréhension."
+      },
+      {
+        id: 3,
+        statement: "La modalité « Lors d'une interaction » s'applique autant à l'écrit qu'à l'oral dans la situation de communication.",
+        answer: false,
+        explanation: "Faux ! Selon le cadre du programme actualisé, l'interaction dans le contexte de communication s'exerce uniquement à l'oral (échanges en direct), tandis que la production et la réception existent à l'oral et à l'écrit."
+      },
+      {
+        id: 4,
+        statement: "Connaître le destinataire est uniquement utile lorsque l'élève est en posture de production.",
+        answer: false,
+        explanation: "Faux ! En production, on connaît son destinataire pour adapter son message ; mais en réception aussi, l'élève gagne à se connaître comme destinataire pour raffiner ses choix de lecture ou d'écoute."
+      },
+      {
+        id: 5,
+        statement: "L'arrimage en équipe-école permet de cibler des œuvres et des auteurs par cycle afin de former des élèves cultivés.",
+        answer: true,
+        explanation: "Vrai ! La concertation en équipe-école assure une progression cohérente du répertoire culturel (albums, films, balados, chansons, légendes, sorties) d'un cycle à l'autre."
+      }
+    ];
+    const tfUserAnswers = {};
+
+    // État du Quiz QCM (Slide 11)
+    const mcqQuestions = [
+      {
+        q: "1. Quelle est la question centrale qui définit « l'intention de communication » pour un élève ?",
+        options: [
+          "« Combien de mots dois-je écrire dans mon texte ? »",
+          "« Pourquoi j'entre en contact avec quelqu'un ? »",
+          "« Quelles règles de grammaire dois-je appliquer ? »"
+        ],
+        correct: 1,
+        feedback: "Exact ! L'intention répond au « pourquoi j'entre en contact avec quelqu'un » et doit partir des besoins réels de l'élève grâce à un enseignement explicite."
+      },
+      {
+        q: "2. Dans l'exemple du film « La guerre des tuques », quelle tâche correspond au « Pendant » de l'expérience culturelle ?",
+        options: [
+          "Observer les moments où le conflit s'aggrave et où un autre choix aurait été possible (feu de circulation).",
+          "Écrire une suite commençant par « Si seulement... » avec un crayon.",
+          "Découvrir l'album « La Brouille » avant de lancer le visionnement."
+        ],
+        correct: 0,
+        feedback: "Bravo ! Pendant le visionnement, l'élève a une intention précise d'écoute/observation guidée par les questions sur l'escalade du conflit."
+      },
+      {
+        q: "3. Lorsque l'élève est en posture de RÉCEPTION, pourquoi s'intéresse-t-il à l'énonciateur (l'auteur) ?",
+        options: [
+          "Pour se connaître lui-même avant de prendre la parole.",
+          "Pour comprendre les choix effectués par l'auteur dans son œuvre.",
+          "Pour vérifier si le texte est un oral spontané."
+        ],
+        correct: 1,
+        feedback: "Tout à fait ! En réception, connaître l'énonciateur permet de décoder et comprendre ses choix créatifs et communicatifs."
+      },
+      {
+        q: "4. Parmi ces éléments, lequel relève du « Discours » plutôt que du « Texte » ?",
+        options: [
+          "Un article de journal imprimé",
+          "Une causerie ou un débat spontané en classe",
+          "La lecture à voix haute d'une pièce de théâtre"
+        ],
+        correct: 1,
+        feedback: "Excellent ! La causerie et le débat sont des productions langagières orales spontanées (Discours), contrairement au théâtre lu qui reste un texte écrit oralisé."
+      }
+    ];
+    const mcqUserAnswers = {};
+
+    // Définition complète des 11 diapositives
+    const slides = [
+      // ==================== SLIDE 1 : COUVERTURE ====================
+      {
+        title: "Accueil & Vision",
+        category: "Ouverture",
+        notes: "Bienvenue aux enseignants ! Présentez votre rôle d'agent multiplicateur : l'objectif aujourd'hui n'est pas de tout réinventer, mais de donner du sens et de la cohérence à ce que nous faisons déjà grâce aux repères du programme actualisé de français.",
+        render: () => `
+          <div class="w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-10 md:p-14 flex flex-col justify-between relative overflow-hidden">
+            <!-- Formes décoratives style Canva -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Haut : Badge Ministère / Formation -->
+            <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-indigo-200">
+                <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>
+                Formation continue • Enseignement du français
+              </div>
+              <div class="px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                Animation : Agent multiplicateur
+              </div>
+            </div>
+
+            <!-- Centre : Titre principal -->
+            <div class="my-auto py-6 relative z-10 max-w-4xl">
+              <p class="text-pink-400 font-display font-bold uppercase tracking-widest text-xs sm:text-sm mb-3">
+                Appropriation pédagogique
+              </p>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl leading-[1.1] tracking-tight mb-5">
+                Le programme actualisé de <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-300">français</span> en action
+              </h1>
+              <p class="text-slate-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+                De la culture au cœur de la planification jusqu'à l'intention de communication : repères clés, schémas officiels et ateliers interactifs pour la classe.
+              </p>
+
+              <!-- Navigation rapide par thèmes -->
+              <div class="mt-8 flex flex-wrap gap-2.5">
+                <button onclick="goToSlide(1)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer">1. Culture & Répertoire</button>
+                <button onclick="goToSlide(4)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer">2. Discours & Textes</button>
+                <button onclick="goToSlide(5)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition cursor-pointer">3. Intention & Situation</button>
+                <button onclick="goToSlide(7)" class="px-3.5 py-2 rounded-xl bg-pink-500/25 hover:bg-pink-500/40 border border-pink-400/40 text-pink-200 text-xs sm:text-sm font-semibold transition cursor-pointer">4. Les 2 Documents clés</button>
+                <button onclick="goToSlide(9)" class="px-3.5 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold transition cursor-pointer">5. Balises annuelles (MEQ)</button>
+                <button onclick="goToSlide(12)" class="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-semibold transition cursor-pointer">6. Vrai/Faux & Quiz</button>
+              </div>
+            </div>
+
+            <!-- Bas : Appel à l'action -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10 relative z-10">
+              <div class="text-xs text-slate-400">
+                Astuce : Utilisez les flèches <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-slate-200">←</kbd> <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-slate-200">→</kbd> ou glissez sur écran tactile.
+              </div>
+              <button onclick="nextSlide()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-indigo-950/50 flex items-center gap-2 transition cursor-pointer">
+                <span>Commencer la formation</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 2 : CULTURE ====================
+      {
+        title: "La Culture au cœur de la planification",
+        category: "Axe 1 • Culture",
+        notes: "Insistez sur un message rassurant pour les enseignants : « On le fait déjà ! » La nouveauté consiste à rendre cette culture explicite pour que l'élève réalise ses apprentissages et en prenne conscience. La culture n'est pas un ajout à la fin du mois : elle oriente notre planification.",
+        render: () => `
+          <div class="w-full h-full bg-slate-50 p-6 sm:p-10 flex flex-col justify-between">
+            <!-- En-tête de diapositive -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Axe 1 • Dimension culturelle</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-0.5">La culture oriente notre planification</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">Culture partout</span>
+            </div>
+
+            <!-- Grille de 5 piliers -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto py-4">
+              
+              <!-- Carte 1 : Axe temporel -->
+              <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between hover:border-indigo-300 transition">
+                <div>
+                  <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-3">⏳</div>
+                  <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Passé, présent et futur</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">
+                    <strong>Connaître le passé</strong> pour <strong>comprendre le présent</strong> et mieux <strong>préparer le futur</strong>. La culture donne des racines et une perspective critique aux élèves.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-amber-700">Repère identitaire et historique</div>
+              </div>
+
+              <!-- Carte 2 : Tisser des liens & Prise de conscience -->
+              <div class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-xl mb-3">💡</div>
+                  <h3 class="font-display font-bold text-lg mb-2">Tisser des liens conscients</h3>
+                  <p class="text-indigo-100 text-sm leading-relaxed">
+                    « On le fait déjà ! » L'enjeu est désormais d'amener les élèves à <strong>réaliser leurs apprentissages</strong> et à en <strong>prendre conscience</strong> explicitement.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/15 text-xs font-semibold text-pink-200">La culture est partout : elle guide nos choix</div>
+              </div>
+
+              <!-- Carte 3 : Numérique réfléchi -->
+              <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between hover:border-indigo-300 transition">
+                <div>
+                  <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-3">💻</div>
+                  <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Le numérique de la bonne manière</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">
+                    Utiliser le numérique pour <strong>s'ouvrir à la culture</strong> (en lien avec l'évolution de la société).
+                  </p>
+                  <div class="mt-3 p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-xs text-sky-800 font-medium">
+                    📺 Exemple phare : les ressources culturelles de <strong>Télé-Québec</strong> en classe.
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-sky-700">Ouverture sur le monde actuel</div>
+              </div>
+
+            </div>
+
+            <!-- Bandeau inférieur : Les 4 horizons culturels -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <span class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
+                <span class="text-lg">🌎</span> Richesse et diversité des horizons à explorer :
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs sm:text-sm font-bold">⚜️ Culture québécoise</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold">🪶 Premières Nations</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-cyan-50 text-cyan-800 border border-cyan-200 text-xs sm:text-sm font-bold">❄️ Culture Inuit</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-purple-50 text-purple-800 border border-purple-200 text-xs sm:text-sm font-bold">🗣️ Francophonie</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 3 : RÉPERTOIRE CULTUREL ====================
+      {
+        title: "Le Répertoire culturel & l'équipe-école",
+        category: "Axe 1 • Répertoire",
+        notes: "Soulignez l'importance de l'arrimage en équipe-école : si chaque enseignant choisit dans son coin, les élèves risquent de voir 3 fois le même album ou de manquer des incontournables. Rappelez la cible des 5 expériences culturelles obligatoires et ouvrez la discussion sur la gestion du temps en classe.",
+        render: () => `
+          <div class="w-full h-full bg-slate-50 p-6 sm:p-10 flex flex-col justify-between">
+            <!-- En-tête -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Axe 1 • Concertation & Objets culturels</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-0.5">Bâtir un répertoire culturel vivant</h2>
+              </div>
+              <div class="px-4 py-1.5 rounded-xl bg-rose-100 border border-rose-200 text-rose-800 font-display font-extrabold text-xs sm:text-sm">
+                🎯 5 expériences culturelles obligatoires
+              </div>
+            </div>
+
+            <!-- Contenu 2 colonnes -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-3">
+              
+              <!-- Colonne gauche (5 cols) : Arrimage & Dispositifs -->
+              <div class="lg:col-span-5 flex flex-col gap-3.5">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold">🤝</span>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Arrimage équipe-école</h3>
+                  </div>
+                  <p class="text-slate-600 text-sm leading-relaxed">
+                    Ressortir collectivement des <strong>œuvres, auteurs et repères</strong> à explorer <strong>par cycle</strong> avec les élèves afin de former des <strong>élèves cultivés</strong>.
+                  </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">📚</span>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Dispositifs porteurs</h3>
+                  </div>
+                  <ul class="text-sm text-slate-600 space-y-1.5">
+                    <li>• <strong>Cercles de lecteurs</strong> pour partager ses réactions et appréciations.</li>
+                    <li>• <strong>Démarche en 3 temps</strong> : Avant, Pendant (avec intention) et Après.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 flex items-center gap-3">
+                  <span class="text-2xl">⏱️</span>
+                  <div>
+                    <h4 class="font-display font-bold text-sm text-amber-900">Réflexion d'équipe : Le Temps ?</h4>
+                    <p class="text-xs text-amber-800">Comment intégrer ces 5 expériences dans notre planification annuelle sans surcharger l'horaire ?</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Colonne droite (7 cols) : Nuage des objets du répertoire -->
+              <div class="lg:col-span-7 bg-gradient-to-br from-indigo-900 to-slate-900 rounded-2xl p-5 sm:p-6 text-white flex flex-col justify-between shadow-lg">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-pink-300">Diversité des supports et genres</span>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl mt-1 mb-4">Un répertoire bien au-delà du roman !</h3>
+                  
+                  <!-- Badges visuels de tous les éléments notés sur la feuille -->
+                  <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">📖 Albums</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">🎬 Films</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">🎞️ Courts-métrages</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">🎧 Balados</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">📺 Publicités</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">😂 Humoristes</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">🧙 Conteurs & Légendes</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-pink-500/25 border border-pink-400/30 text-pink-200 text-sm font-semibold flex items-center gap-2">🍁 Expressions québécoises</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">🎵 Chansons</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-medium flex items-center gap-2">🏛️ Sorties culturelles</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-white/10 text-xs sm:text-sm text-indigo-200">
+                  💡 <strong>Clé du succès :</strong> Varier les formes culturelles (orales, écrites, médiatiques, vivantes) tout au long de l'année.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 4 : EXPÉRIENCE VS ACTIVITÉ ====================
+      {
+        title: "Expérience culturelle VS Activité",
+        category: "Axe 1 • Démarche",
+        notes: "C'est une distinction majeure du programme actualisé : écouter une chanson ou regarder un film sans préparation ni retour est une simple activité. Pour devenir une expérience culturelle, il faut un AVANT (horizon d'attente), un PENDANT (une intention précise) et un APRÈS (retour réflexif, création, appréciation).",
+        render: () => `
+          <div class="w-full h-full bg-white p-6 sm:p-10 flex flex-col justify-between">
+            <!-- En-tête -->
+            <div class="border-b border-slate-200 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Changement de posture pédagogique</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-0.5">Expérience culturelle <span class="text-slate-400 font-normal">vs</span> Simple activité</h2>
+            </div>
+
+            <!-- Comparaison visuelle -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 my-auto py-4 items-stretch">
+              
+              <!-- Côté Gauche : Simple Activité (4 cols) -->
+              <div class="md:col-span-4 bg-slate-100 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between opacity-90">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold mb-3">
+                    ⚠️ Ce qu'on veut dépasser
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-slate-800 mb-3">L'activité ponctuelle</h3>
+                  <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span> Consommation passive d'une œuvre (ex. regarder un film un vendredi après-midi).</li>
+                    <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span> Absence d'intention d'écoute ou de lecture ciblée.</li>
+                    <li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span> Peu ou pas de traces des apprentissages réalisés.</li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 italic">
+                  « On a vu le film, c'était bien ! »
+                </div>
+              </div>
+
+              <!-- Flèche centrale (1 col sur desktop) -->
+              <div class="md:col-span-1 flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center text-lg shadow-sm rotate-90 md:rotate-0">
+                  →
+                </div>
+              </div>
+
+              <!-- Côté Droit : Expérience culturelle en 3 temps (7 cols) -->
+              <div class="md:col-span-7 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-5 sm:p-6 border-2 border-emerald-300 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold mb-3">
+                    ✨ Visée du programme actualisé
+                  </div>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-emerald-950 mb-4">L'expérience culturelle (3 temps)</h3>
+                  
+                  <div class="space-y-3">
+                    <div class="bg-white rounded-xl p-3.5 border border-emerald-200 flex items-start gap-3">
+                      <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-display font-extrabold text-xs shrink-0">1. AVANT</span>
+                      <p class="text-xs sm:text-sm text-slate-700">Activer les connaissances, créer un horizon d'attente, mettre en réseau d'autres œuvres (albums, extraits).</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border-2 border-amber-300 flex items-start gap-3 shadow-sm">
+                      <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-display font-extrabold text-xs shrink-0">2. PENDANT</span>
+                      <p class="text-xs sm:text-sm text-slate-800"><strong>Donner une intention claire !</strong> L'élève sait quoi observer, ressentir ou questionner durant le contact avec l'œuvre.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-3.5 border border-emerald-200 flex items-start gap-3">
+                      <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-display font-extrabold text-xs shrink-0">3. APRÈS</span>
+                      <p class="text-xs sm:text-sm text-slate-700">Partager son appréciation, prendre conscience de ses apprentissages, créer ou prolonger l'œuvre (ex. écriture, discussion).</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-emerald-200/70 text-xs font-semibold text-emerald-800">
+                  👉 Voir l'exemple concret complet avec « La guerre des tuques » à la diapositive 9 !
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 5 : DISCOURS ET TEXTES ====================
+      {
+        title: "Discours et Textes : Clarifier les concepts",
+        category: "Axe 2 • Objets de la langue",
+        notes: "Prenez le temps de bien distinguer « Discours » et « Textes », car c'est une source fréquente de confusion. Un texte est écrit à l'origine, mais il peut être oralisé ou récité (comme lire un texte écrit, jouer une pièce de théâtre ou dire un numéro d'humour). Le discours, lui, est de l'oral spontané.",
+        render: () => `
+          <div class="w-full h-full bg-slate-50 p-6 sm:p-10 flex flex-col justify-between">
+            <!-- En-tête -->
+            <div class="border-b border-slate-200 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Axe 2 • Typologie des productions</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-0.5">Discours et Textes : quelle distinction ?</h2>
+            </div>
+
+            <!-- Deux grandes cartes comparatives -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto py-4">
+              
+              <!-- Carte 1 : DISCOURS -->
+              <div class="bg-white rounded-3xl p-6 border-2 border-amber-300 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-display font-extrabold text-sm">🗣️ DISCOURS</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Oral : Spontané</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Production langagière orale</h3>
+                  <p class="text-sm text-slate-600 mb-4">
+                    Le discours se construit dans l'instant de la prise de parole ou de l'échange, sans être la simple lecture d'un écrit figé.
+                  </p>
+                  <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-100">
+                    <p class="text-xs font-bold uppercase text-amber-800 mb-2.5">Exemples en classe :</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold text-slate-800">💬 Causerie</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold text-slate-800">⚖️ Débat</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold text-slate-800">🎤 Exposé oral</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold text-slate-800">🗨️ Discussion</span>
+                      <span class="px-3.5 py-1.5 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold text-slate-800">🎭 Improvisation</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                  Caractéristique clé : <strong>spontanéité</strong> et adaptation en direct.
+                </div>
+              </div>
+
+              <!-- Carte 2 : TEXTES -->
+              <div class="bg-white rounded-3xl p-6 border-2 border-sky-300 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 font-display font-extrabold text-sm">📄 TEXTES</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Support écrit (oralisable)</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Œuvres et supports écrits</h3>
+                  <p class="text-sm text-slate-600 mb-4">
+                    Le texte a un ancrage écrit, <strong>mais il peut être oralisé (récité)</strong> ou lu à voix haute !
+                  </p>
+                  <div class="bg-sky-50/70 rounded-2xl p-4 border border-sky-100">
+                    <p class="text-xs font-bold uppercase text-sky-800 mb-2.5">Exemples en classe :</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-xs sm:text-sm font-semibold text-slate-800">📰 Article de journal</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-xs sm:text-sm font-semibold text-slate-800">📘 Livre imprimé</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-xs sm:text-sm font-semibold text-slate-800">🎙️ Numéro d'humour</span>
+                      <span class="px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-xs sm:text-sm font-semibold text-slate-800">🎬 Pièce de théâtre</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-sky-800 font-medium">
+                  💡 Nuance importante : <strong>Lire un texte écrit</strong> ou réciter un monologue demeure un <strong>Texte</strong> (oralisé).
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 6 : INTENTION DE COMMUNICATION ====================
+      {
+        title: "L'Intention de communication",
+        category: "Axe 3 • Intention",
+        notes: "Faites réagir les enseignants sur la notion d'œuvres « intouchables » : certains hésitent à reprendre un album déjà lu par un collègue. Or, réutiliser le même album avec une intention différente (ex. prédire, puis observer la structure) est super pertinent !",
+        render: () => `
+          <div class="w-full h-full bg-gradient-to-br from-fuchsia-50 via-white to-purple-50 p-6 sm:p-10 flex flex-col justify-between">
+            <!-- En-tête -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-fuchsia-200/70 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600">Axe 3 • Le moteur de toute communication</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-0.5">L'intention de communication</h2>
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-fuchsia-600 text-white font-display font-bold text-xs sm:text-sm shadow">
+                « Pourquoi j'entre en contact avec quelqu'un ? »
+              </div>
+            </div>
+
+            <!-- Grille des 4 principes clés -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto py-4">
+              
+              <!-- Principe 1 -->
+              <div class="bg-white rounded-2xl p-5 border border-fuchsia-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-fuchsia-100 text-fuchsia-700 font-extrabold flex items-center justify-center">1</span>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Partir des besoins de l'élève</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Amener l'élève à <strong>prendre conscience</strong> de son intention de communication et à la <strong>formuler lui-même</strong> à partir de ses besoins réels (et non seulement exécuter une consigne).
+                </p>
+              </div>
+
+              <!-- Principe 2 -->
+              <div class="bg-white rounded-2xl p-5 border border-fuchsia-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 font-extrabold flex items-center justify-center">2</span>
+                  <h3 class="font-display font-bold text-lg text-slate-900">Enseigner explicitement</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Modéliser et <strong>enseigner explicitement les intentions</strong> pour former des <strong>élèves conscients</strong> des stratégies qu'ils mobilisent en lecture, en écriture et à l'oral.
+                </p>
+              </div>
+
+              <!-- Principe 3 -->
+              <div class="bg-white rounded-2xl p-5 border border-fuchsia-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center">3</span>
+                  <h3 class="font-display font-bold text-lg text-slate-900">3 intentions générales → spécifiques</h3>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Décliner les <strong>3 grandes intentions générales</strong> en <strong>intentions spécifiques</strong> précises (par exemple : spécifier clairement si l'intention d'écoute ou de lecture est de <strong>prédire</strong>).
+                </p>
+              </div>
+
+              <!-- Principe 4 : Mythe des intouchables -->
+              <div class="bg-gradient-to-br from-fuchsia-600 to-purple-700 text-white rounded-2xl p-5 shadow-md">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-white/20 text-white font-extrabold flex items-center justify-center">♻️</span>
+                  <h3 class="font-display font-bold text-lg">Fini les œuvres « intouchables » !</h3>
+                </div>
+                <p class="text-sm text-fuchsia-100 leading-relaxed">
+                  On peut tout à fait <strong>réutiliser le même album</strong> avec une <strong>intention différente</strong> : c'est même <strong>super pertinent</strong> pour approfondir la compréhension et le regard critique !
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Note transversale -->
+            <div class="bg-fuchsia-100/80 border border-fuchsia-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-fuchsia-950 font-medium flex items-center gap-2">
+              <span>🔗</span>
+              <span>L'intention de communication s'inscrit toujours à l'intérieur d'une <strong>situation de communication</strong> (voir diapositive suivante).</span>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 7 : SITUATION DE COMMUNICATION ====================
+      {
+        title: "La Situation de communication",
+        category: "Axe 3 • Composantes",
+        notes: "Expliquez bien la symétrie entre Énonciateur et Destinataire selon la posture de l'élève (Production vs Réception). Insistez aussi sur le Contexte : l'interaction se vit uniquement à l'oral !",
+        render: () => `
+          <div class="w-full h-full bg-slate-50 p-6 sm:p-10 flex flex-col justify-between">
+            <!-- En-tête -->
+            <div class="border-b border-slate-200 pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Axe 3 • Les 3 paramètres de la situation</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-0.5">La situation de communication</h2>
+            </div>
+
+            <!-- 3 Colonnes détaillées -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 my-auto py-4">
+              
+              <!-- Paramètre 1 : Énonciateur -->
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg font-bold mb-3">✍️</div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">1. Énonciateur (auteur)</h3>
+                  <p class="text-xs text-slate-500 mb-4">Celui ou celle qui produit le message</p>
+                  
+                  <div class="space-y-3">
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <span class="text-[11px] font-extrabold uppercase text-emerald-700 block mb-1">En posture de Production (élève écrit/parle)</span>
+                      <p class="text-xs sm:text-sm text-slate-700"><strong>Se connaître</strong> pour bien formuler son discours et clarifier son intention.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                      <span class="text-[11px] font-extrabold uppercase text-sky-700 block mb-1">En posture de Réception</span>
+                      <p class="text-xs sm:text-sm text-slate-700"><strong>Connaître l'auteur</strong> (ses repères, son style) pour mieux comprendre ses choix.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paramètre 2 : Destinataire -->
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg font-bold mb-3">🎯</div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">2. Destinataire</h3>
+                  <p class="text-xs text-slate-500 mb-4">Celui ou celle qui reçoit le message</p>
+                  
+                  <div class="space-y-3">
+                    <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+                      <span class="text-[11px] font-extrabold uppercase text-sky-700 block mb-1">En posture de Réception</span>
+                      <p class="text-xs sm:text-sm text-slate-700"><strong>Se connaître</strong> comme lecteur/auditeur pour raffiner ses choix et son interprétation.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <span class="text-[11px] font-extrabold uppercase text-emerald-700 block mb-1">En posture de Production</span>
+                      <p class="text-xs sm:text-sm text-slate-700"><strong>Bien connaître la personne</strong> à qui on écrit ou à qui on s'adresse pour adapter son propos.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paramètre 3 : Contexte -->
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg font-bold mb-3">🧭</div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">3. Contexte (Modalités)</h3>
+                  <p class="text-xs text-slate-500 mb-4">Les 3 postures possibles de l'élève</p>
+                  
+                  <div class="space-y-2.5">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <span class="font-display font-bold text-sm text-slate-900 block">• En posture de production</span>
+                      <span class="text-xs text-slate-600">Prise de parole (oral) ou écriture (écrit).</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <span class="font-display font-bold text-sm text-slate-900 block">• En posture de réception</span>
+                      <span class="text-xs text-slate-600">Lecture (écrit) ou écoute (oral).</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-300">
+                      <span class="font-display font-bold text-sm text-amber-900 block">• Lors d'une interaction</span>
+                      <span class="text-xs font-semibold text-amber-800">⚠️ S'exerce juste à l'oral !</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 8 : DOCUMENT 1 (SCHÉMA OFFICIEL QUÉBEC) ====================
+      {
+        title: "Document 1 : Schéma officiel — Intention de communication",
+        category: "Document 1 • Cadre officiel",
+        notes: "Voici la représentation officielle issue du document ministériel. Invitez les enseignants à cliquer sur chacune des boîtes roses pour afficher le rappel pédagogique associé !",
+        render: () => `
+          <div class="w-full h-full bg-white flex flex-col justify-between relative overflow-hidden">
+            
+            <!-- Zone principale du schéma (Reproduction fidèle de l'image officielle) -->
+            <div class="flex-1 flex flex-col justify-center px-5 sm:px-10 md:px-12 pt-6 sm:pt-8 pb-2">
+              
+              <!-- Barre supérieure rose glossy avec ombre portée décalée comme sur l'original -->
+              <button onclick="openSchemaDetail('banner')"
+                style="background: linear-gradient(180deg, #f395e8 0%, #e869d7 48%, #de56cc 100%); box-shadow: -10px 10px 16px rgba(0, 0, 0, 0.30), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);"
+                class="w-full py-3 sm:py-3.5 px-6 rounded-[8px] text-white font-sans font-bold text-xl sm:text-3xl tracking-normal border border-[#f5a7ec] hover:brightness-105 transition cursor-pointer text-center mb-7 sm:mb-10">
+                Intention de communication
+              </button>
+
+              <!-- Grille exacte à 3 colonnes et 4 rangées alignant chaque rectangle et chaque accolade -->
+              <div class="w-full grid grid-cols-1 md:grid-cols-[1fr_26px_1fr_26px_1fr] gap-y-3 md:gap-y-3.5 items-center">
+                
+                <!-- RANGÉE 1 -->
+                <button onclick="openSchemaDetail('intentions')"
+                  class="md:col-start-1 md:row-start-1 md:-translate-y-1.5 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  Intentions de communication
+                </button>
+                <button onclick="openSchemaDetail('enonciateur')"
+                  class="md:col-start-3 md:row-start-1 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  Énonciatrice ou énonciateur
+                </button>
+
+                <!-- RANGÉE 2 -->
+                <button onclick="openSchemaDetail('situation')"
+                  class="md:col-start-1 md:row-start-2 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  Situation de communication
+                </button>
+                <button onclick="openSchemaDetail('destinataire')"
+                  class="md:col-start-3 md:row-start-2 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  Destinataire
+                </button>
+                <button onclick="openSchemaDetail('reception')"
+                  class="md:col-start-5 md:row-start-2 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  En posture de réception
+                </button>
+
+                <!-- RANGÉE 3 -->
+                <button onclick="openSchemaDetail('contexte')"
+                  class="md:col-start-3 md:row-start-3 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  Contexte
+                </button>
+                <button onclick="openSchemaDetail('production')"
+                  class="md:col-start-5 md:row-start-3 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  En posture de production
+                </button>
+
+                <!-- RANGÉE 4 -->
+                <button onclick="openSchemaDetail('interaction')"
+                  class="md:col-start-5 md:row-start-4 w-full py-2.5 px-3 rounded-[7px] bg-white border-2 border-[#e867d8] text-[#e15bd0] hover:bg-fuchsia-50/70 font-sans font-bold text-sm sm:text-base transition cursor-pointer text-center">
+                  Lors d’une interaction
+                </button>
+
+                <!-- ACCOLADE 1 : Pointe centrale sur « Situation de communication » / « Destinataire » (Rangée 2) -->
+                <div class="hidden md:flex md:col-start-2 md:row-start-1 md:row-end-4 h-full items-center justify-center pointer-events-none py-0.5">
+                  <svg viewBox="0 0 26 200" preserveAspectRatio="none" class="w-full h-full text-[#ed8ce2]" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M 24 2 L 16 2 Q 13 2 13 7 L 13 94 Q 13 100 2 100 Q 13 100 13 106 L 13 193 Q 13 198 16 198 L 24 198" />
+                  </svg>
+                </div>
+
+                <!-- ACCOLADE 2 : Pointe centrale sur « Contexte » / « En posture de production » (Rangée 3) -->
+                <div class="hidden md:flex md:col-start-4 md:row-start-2 md:row-end-5 h-full items-center justify-center pointer-events-none py-0.5">
+                  <svg viewBox="0 0 26 200" preserveAspectRatio="none" class="w-full h-full text-[#ed8ce2]" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M 24 2 L 16 2 Q 13 2 13 7 L 13 94 Q 13 100 2 100 Q 13 100 13 106 L 13 193 Q 13 198 16 198 L 24 198" />
+                  </svg>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Pied de page officiel avec signature Québec et dégradé bleu ciel -->
+            <div class="quebec-bottom-bar px-6 sm:px-10 pt-6 pb-3.5 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Cliquez sur une case pour afficher son repère pédagogique</span>
+              <!-- Signature Québec -->
+              <div class="flex items-center gap-2 select-none">
+                <span class="font-sans font-semibold text-xl sm:text-2xl tracking-tight text-slate-900">Québec</span>
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="1" fill="#0055A5"/>
+                  <path d="M14 0H18V32H14V0Z" fill="white"/>
+                  <path d="M0 14H32V18H0V14Z" fill="white"/>
+                  <circle cx="7" cy="7" r="2.3" fill="white"/>
+                  <circle cx="25" cy="7" r="2.3" fill="white"/>
+                  <circle cx="7" cy="25" r="2.3" fill="white"/>
+                  <circle cx="25" cy="25" r="2.3" fill="white"/>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 9 : DOCUMENT 2 (EXPÉRIENCE : LA GUERRE DES TUQUES) ====================
+      {
+        title: "Document 2 : Expérience culturelle — La guerre des tuques",
+        category: "Document 2 • Exemple concret",
+        notes: "Voici la mise en œuvre concrète d'une expérience culturelle complète autour du film « La guerre des tuques » ! Cliquez sur les 3 étapes (Avant, Pendant, Après) ou sur les visuels (albums, feu de circulation, crayon « Si seulement... », bouton Paroles) pour explorer chaque intention pédagogique avec vos collègues.",
+        render: () => `
+          <div class="w-full h-full notebook-grid flex relative overflow-hidden">
+            
+            <!-- Marge gauche bleue à anneaux (style cahier spirale) -->
+            <div class="w-8 sm:w-12 bg-[#93c5e8] border-r-2 border-[#7ab3dc] flex flex-col justify-around items-center py-4 shrink-0 z-10">
+              <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#ebf5fb] border-2 border-orange-500"></span>
+              <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#ebf5fb] border-2 border-orange-500"></span>
+              <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#ebf5fb] border-2 border-orange-500"></span>
+              <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#ebf5fb] border-2 border-orange-500"></span>
+              <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#ebf5fb] border-2 border-orange-500"></span>
+              <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#ebf5fb] border-2 border-orange-500"></span>
+            </div>
+
+            <!-- Contenu principal du cahier -->
+            <div class="flex-1 flex flex-col justify-between p-3 sm:p-5 relative overflow-y-auto">
+              
+              <!-- Haut : Ruban rose déchiré + Flèche orange bouclée + Titre Expérience -->
+              <div class="flex flex-wrap items-start justify-between gap-2 relative">
+                <!-- Ruban rose -->
+                <div class="torn-pink-banner px-4 sm:px-6 py-2.5 sm:py-3 shadow-sm max-w-xs">
+                  <p class="font-serif text-slate-900 text-sm sm:text-lg leading-tight font-medium text-center">
+                    Comprendre une notion et<br/>une situation
+                  </p>
+                </div>
+
+                <!-- Flèche pointillée orange SVG -->
+                <svg class="hidden md:block w-52 h-20 -mt-1 text-[#ee6c4d]" viewBox="0 0 220 90" fill="none">
+                  <path d="M 15 78 C 5 35, 55 15, 75 45 C 92 70, 52 82, 48 52 C 44 18, 125 2, 185 30" stroke="currentColor" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+                  <polygon points="182,16 208,36 176,44" fill="currentColor"/>
+                </svg>
+
+                <!-- Titre Orange Expérience -->
+                <div class="flex items-center gap-2 pr-2 sm:pr-6 pt-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-orange-100 border border-orange-300 text-orange-800 text-[11px] font-bold">Document 2</span>
+                  <h2 class="font-hand font-bold text-3xl sm:text-5xl text-[#f97316] tracking-wide">Expérience</h2>
+                </div>
+              </div>
+
+              <!-- Corps principal : Colonne gauche (Film) + 3 Rangées (Avant / Pendant / Après) -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 my-auto py-2 items-center">
+                
+                <!-- Colonne Gauche (3 cols) : Visionnement d'un film -->
+                <div class="lg:col-span-3 flex flex-col items-center text-center p-2">
+                  <p class="font-hand font-bold text-xl sm:text-2xl text-slate-900 leading-tight">Visionnement<br/>d'un film</p>
+                  <p class="font-hand font-bold text-xl sm:text-2xl text-[#f97316] mt-1 mb-3">La guerre des tuques</p>
+                  
+                  <!-- Badge SVG La Guerre des Tuques -->
+                  <div onclick="openExpDetail('film')" class="bg-[#dbeafe] border-4 border-[#64748b] rounded-2xl px-4 py-3 shadow-md relative cursor-pointer hover:scale-105 transition">
+                    <!-- Petite tuque sur le coin -->
+                    <svg class="w-9 h-9 absolute -top-5 -left-3 -rotate-12" viewBox="0 0 40 40">
+                      <circle cx="20" cy="6" r="5" fill="#ef4444"/>
+                      <path d="M8 26 C8 13, 32 13, 32 26 Z" fill="#3b82f6"/>
+                      <rect x="6" y="25" width="28" height="6" rx="3" fill="#ef4444"/>
+                    </svg>
+                    <div class="font-display font-black text-lg sm:text-xl leading-none text-[#334155] tracking-tight">
+                      LA<br/>GUERRE<br/><span class="text-[10px] bg-slate-600 text-white px-1 rounded">DES</span><br/>TUQUES
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Colonne Droite (9 cols) : Les 3 étapes Avant / Pendant / Après -->
+                <div class="lg:col-span-9 flex flex-col gap-3">
+                  
+                  <!-- ÉTAPE 1 : AVANT -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white/60 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl">
+                    <!-- Carte verte avec tuque rouge -->
+                    <button onclick="openExpDetail('avant')" class="sm:col-span-4 bg-[#bce3c5] hover:bg-[#a9d9b4] rounded-2xl py-4 px-5 text-center relative shadow-sm transition cursor-pointer">
+                      <!-- Tuque rouge tricotée SVG -->
+                      <svg class="w-10 h-10 absolute -top-4 -right-2 rotate-12" viewBox="0 0 44 44">
+                        <circle cx="24" cy="7" r="5" fill="#b91c1c"/>
+                        <path d="M10 28 C10 14, 34 14, 34 28 Z" fill="#dc2626"/>
+                        <path d="M12 22 H32" stroke="#fca5a5" stroke-width="2" stroke-dasharray="3 2"/>
+                        <rect x="8" y="27" width="28" height="7" rx="3" fill="#991b1b"/>
+                      </svg>
+                      <span class="font-hand font-bold text-2xl sm:text-3xl text-slate-900">Avant</span>
+                    </button>
+
+                    <!-- Contenu Avant -->
+                    <div class="sm:col-span-8 flex flex-col items-center sm:items-start">
+                      <p class="font-hand font-bold text-base sm:text-lg text-slate-900 mb-2 text-center sm:text-left">
+                        « La guerre, la guerre, c'est pas une raison pour se faire mal! »
+                      </p>
+                      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <!-- Mini album 1 : La Brouille -->
+                        <button onclick="openExpDetail('avant')" class="w-16 h-16 rounded-lg bg-[#f8fafc] border border-slate-300 shadow-sm p-1 flex flex-col justify-between items-center hover:scale-105 transition cursor-pointer" title="Album : La Brouille">
+                          <span class="text-[8px] font-bold text-slate-700 leading-none">LA BROUILLE</span>
+                          <span class="text-lg">🐰🐰</span>
+                          <span class="w-full h-1.5 bg-amber-300 rounded"></span>
+                        </button>
+                        <!-- Mini album 2 : Copains comme cochons -->
+                        <button onclick="openExpDetail('avant')" class="w-16 h-16 rounded-lg bg-[#ea580c] border border-orange-700 shadow-sm p-1 flex flex-col justify-between items-center text-white hover:scale-105 transition cursor-pointer" title="Album : Copains comme cochons">
+                          <span class="text-[7px] font-bold leading-none text-center">Copains comme cochons</span>
+                          <span class="text-lg">🐷🐷</span>
+                        </button>
+                        <!-- Mini album 3 : L'Ennemi -->
+                        <button onclick="openExpDetail('avant')" class="w-14 h-16 rounded-lg bg-white border border-slate-300 shadow-sm p-1 flex flex-col justify-between items-center hover:scale-105 transition cursor-pointer" title="Album : L'Ennemi">
+                          <span class="text-[8px] font-bold text-slate-800">L'ennemi</span>
+                          <span class="text-lg">🪖</span>
+                        </button>
+                        <!-- Bande-annonce pédagogique -->
+                        <button onclick="openExpDetail('avant')" class="h-16 px-2.5 rounded-lg bg-amber-300 border border-amber-400 shadow-sm flex flex-col items-center justify-center hover:scale-105 transition cursor-pointer" title="Bande-annonce pédagogique">
+                          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center mb-0.5">▶</span>
+                          <span class="text-[8px] font-extrabold text-slate-900 leading-tight text-center">Bande-annonce<br/>pédagogique</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ÉTAPE 2 : PENDANT -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white/60 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl">
+                    <!-- Carte verte avec tuque rouge -->
+                    <button onclick="openExpDetail('pendant')" class="sm:col-span-4 bg-[#bce3c5] hover:bg-[#a9d9b4] rounded-2xl py-4 px-5 text-center relative shadow-sm transition cursor-pointer">
+                      <svg class="w-10 h-10 absolute -top-4 -right-2 rotate-12" viewBox="0 0 44 44">
+                        <circle cx="24" cy="7" r="5" fill="#b91c1c"/>
+                        <path d="M10 28 C10 14, 34 14, 34 28 Z" fill="#dc2626"/>
+                        <path d="M12 22 H32" stroke="#fca5a5" stroke-width="2" stroke-dasharray="3 2"/>
+                        <rect x="8" y="27" width="28" height="7" rx="3" fill="#991b1b"/>
+                      </svg>
+                      <span class="font-hand font-bold text-2xl sm:text-3xl text-slate-900">Pendant</span>
+                    </button>
+
+                    <!-- Contenu Pendant + Feu de circulation -->
+                    <div class="sm:col-span-8 flex items-center justify-between gap-3">
+                      <ul class="font-hand font-bold text-base sm:text-lg text-slate-900 space-y-1 leading-snug">
+                        <li>• Quels moments font en sorte que le conflit devient de plus en plus sérieux?</li>
+                        <li>• À quels moments les personnages auraient pu faire un autre choix pour mettre fin au conflit?</li>
+                      </ul>
+
+                      <!-- Feu de circulation SVG -->
+                      <button onclick="openExpDetail('pendant')" class="shrink-0 bg-slate-800 p-1.5 rounded-xl border-2 border-slate-600 flex flex-col gap-1.5 shadow hover:scale-105 transition cursor-pointer" title="Gradation du conflit">
+                        <span class="w-4 h-4 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                        <span class="w-4 h-4 rounded-full bg-amber-400 shadow-[0_0_8px_#facc15]"></span>
+                        <span class="w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_8px_#22c55e]"></span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- ÉTAPE 3 : APRÈS -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white/60 sm:bg-transparent p-2.5 sm:p-0 rounded-2xl">
+                    <!-- Carte verte avec tuque rouge -->
+                    <button onclick="openExpDetail('apres')" class="sm:col-span-4 bg-[#bce3c5] hover:bg-[#a9d9b4] rounded-2xl py-4 px-5 text-center relative shadow-sm transition cursor-pointer">
+                      <svg class="w-10 h-10 absolute -top-4 -right-2 rotate-12" viewBox="0 0 44 44">
+                        <circle cx="24" cy="7" r="5" fill="#b91c1c"/>
+                        <path d="M10 28 C10 14, 34 14, 34 28 Z" fill="#dc2626"/>
+                        <path d="M12 22 H32" stroke="#fca5a5" stroke-width="2" stroke-dasharray="3 2"/>
+                        <rect x="8" y="27" width="28" height="7" rx="3" fill="#991b1b"/>
+                      </svg>
+                      <span class="font-hand font-bold text-2xl sm:text-3xl text-slate-900">Après</span>
+                    </button>
+
+                    <!-- Contenu Après : Ligne du temps + Crayon Si seulement + Film 3D + Paroles -->
+                    <div class="sm:col-span-8 flex flex-wrap items-center justify-between gap-3">
+                      
+                      <!-- Ligne du temps Vert -> Jaune -> Rouge -->
+                      <button onclick="openExpDetail('apres')" class="flex items-center cursor-pointer hover:scale-105 transition" title="Ligne du temps de l'escalade du conflit">
+                        <div class="flex items-center">
+                          <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                          <span class="w-5 h-1.5 bg-emerald-500"></span>
+                          <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                          <span class="w-5 h-1.5 bg-amber-400"></span>
+                          <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                          <span class="w-5 h-1.5 bg-amber-400"></span>
+                          <span class="w-3.5 h-3.5 rounded-full bg-red-600"></span>
+                          <span class="w-5 h-1.5 bg-red-600"></span>
+                          <span class="w-3.5 h-3.5 rounded-full bg-red-600"></span>
+                        </div>
+                      </button>
+
+                      <!-- Crayon + Si seulement... -->
+                      <button onclick="openExpDetail('apres')" class="flex flex-col items-center cursor-pointer hover:scale-105 transition" title="Écriture créative : Si seulement...">
+                        <span class="text-2xl">✏️</span>
+                        <span class="font-hand font-bold text-sm sm:text-base text-slate-900">Si seulement...</span>
+                      </button>
+
+                      <!-- Affiche version animée / Et Guy-la-lune -->
+                      <button onclick="openExpDetail('apres')" class="px-2.5 py-1.5 rounded-lg bg-sky-100 border border-sky-300 text-center shadow-sm cursor-pointer hover:scale-105 transition" title="Comparaison avec l'adaptation animée">
+                        <span class="block text-[9px] font-bold text-sky-900">La Guerre des Tuques 3D</span>
+                        <span class="block font-hand font-bold text-xs text-amber-700">Et Guy-la-lune</span>
+                      </button>
+
+                      <!-- Bouton Audio Paroles -->
+                      <button onclick="openExpDetail('paroles')" class="flex flex-col items-center cursor-pointer hover:scale-105 transition" title="Écoute et analyse des paroles de la chanson">
+                        <span class="w-9 h-9 rounded-full bg-blue-500 text-white flex items-center justify-center shadow">🔊</span>
+                        <span class="font-hand font-bold text-sm text-slate-900 underline">Paroles</span>
+                      </button>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 10 : DOCUMENT OFFICIEL MEQ 1 (EXPÉRIENCES CULTURELLES) ====================
+      {
+        title: "Tableaux du répertoire culturel — Les expériences culturelles",
+        category: "Balises MEQ • Page 7",
+        notes: "Présentez ce tableau officiel du Ministère de l'Éducation : insistez sur la définition officielle de l'expérience culturelle (ce qui se réalise avant, pendant et après l'activité) et sur le minimum de 5 expériences culturelles associées à la culture québécoise francophone, bonifiées par les cultures des Premières Nations, des Inuit, de la francophonie ou du patrimoine mondial.",
+        render: () => `
+          <div class="w-full h-full bg-white text-slate-900 px-5 sm:px-9 py-4 sm:py-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+              <!-- Titre vert et sous-titre officiel -->
+              <h2 class="font-sans font-semibold text-base sm:text-lg text-[#5c7c32] tracking-tight">Tableaux du répertoire culturel</h2>
+              <h3 class="font-sans font-bold text-sm sm:text-base text-slate-900 mt-1 mb-2.5">Les expériences culturelles</h3>
+
+              <!-- Encadré jaune doré officiel -->
+              <div class="bg-[#e8b923] px-3.5 py-2.5 text-slate-900 text-[11px] sm:text-xs leading-snug mb-2.5">
+                Une <strong>expérience culturelle</strong> peut correspondre à la rencontre d’acteurs du milieu culturel <em>(ex. : autrice ou auteur, comédienne ou comédien, illustratrice ou illustrateur)</em>, à la découverte d’un lieu mettant en valeur la langue et la culture <em>(ex. : bibliothèque, salon du livre, théâtre)</em> ou à toute autre activité culturelle <em>(ex. : club de lecture, participation à un concours d’art oratoire, visionnement d’un numéro d’humour)</em>. C’est tout ce qui se réalise autour de l’activité, donc <strong>avant, pendant et après</strong> celle-ci, qui fait qu’elle devient une « expérience » culturelle pour les élèves.
+              </div>
+
+              <!-- Paragraphe introductif en gras -->
+              <p class="font-bold text-[11px] sm:text-xs text-slate-900 leading-snug mb-2.5">
+                Les balises représentent un minimum d’expériences culturelles à faire vivre chaque année. Le contact régulier avec des expériences culturelles québécoises constitue un fil conducteur essentiel pour permettre aux élèves d’atteindre les visées du programme.
+              </p>
+
+              <!-- Tableau officiel à 2 colonnes -->
+              <div class="border border-[#d4a017] grid grid-cols-1 md:grid-cols-2 text-[11px] sm:text-xs mb-3">
+                <!-- Colonne 1 : Balises annuelles -->
+                <div class="border-b md:border-b-0 md:border-r border-[#d4a017] flex flex-col">
+                  <div class="bg-[#e8b923] font-bold text-center py-1.5 px-3 text-slate-900 border-b border-[#d4a017]">
+                    Balises annuelles
+                  </div>
+                  <div class="bg-[#f4f1ea] p-3 flex-1 text-slate-900 leading-snug">
+                    <p class="font-bold text-center mb-2">Minimalement 5 expériences culturelles</p>
+                    <p class="font-semibold mb-1">Provenance :</p>
+                    <ul class="list-disc pl-4 space-y-1.5">
+                      <li>Expériences associées à la culture québécoise francophone</li>
+                      <li>Recommandation d’ajouter une ou des expériences supplémentaires issues des cultures des Premières Nations ou des Inuit, de la francophonie ou du patrimoine mondial</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Colonne 2 : Exemple de planification annuelle -->
+                <div class="flex flex-col">
+                  <div class="bg-[#e8b923] font-bold text-center py-1.5 px-3 text-slate-900 border-b border-[#d4a017]">
+                    Exemple de planification annuelle
+                  </div>
+                  <div class="bg-[#f4f1ea] p-3 flex-1 text-slate-900 leading-snug">
+                    <p class="mb-1.5">
+                      Pour les <strong>5 expériences culturelles associées à la culture québécoise francophone</strong>, l’enseignante ou l’enseignant pourrait faire un usage pédagogique :
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>D’une rencontre avec une autrice québécoise (en personne ou en virtuel)</li>
+                      <li>D’une exposition de productions culturelles faites par les élèves de la classe</li>
+                      <li>D’une visite à la bibliothèque</li>
+                      <li>D’un visionnement en ligne d’une pièce de théâtre</li>
+                      <li>D’une sortie au cinéma du quartier pour assister à une adaptation cinématographique d’un texte</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Encadré inférieur : Exemples d'expériences culturelles -->
+              <div class="border border-[#d4a017] bg-[#f4f1ea] p-3 text-[11px] sm:text-xs text-slate-900 leading-snug space-y-1.5">
+                <p class="font-bold underline">Exemples d’expériences culturelles</p>
+                <p>
+                  <strong>Dans la classe :</strong> cercle de lecteurs et d’auteurs, concours littéraire ou d’art oratoire, échange de recommandations culturelles, rencontre en ligne ou en personne avec un créateur de productions culturelles ou ayant la langue comme outil de travail privilégié, visionnement d’une production culturelle diffusée sur une plateforme québécoise en ligne (ex. : film, pièce de théâtre, spectacle d’humour), etc.
+                </p>
+                <p>
+                  <strong>À l’école :</strong> activité d’animation littéraire à la bibliothèque, bibliobus, exposition de créations culturelles, échange de découvertes culturelles, résidence d’auteurs, d’artistes ou d’œuvres, spectacle, etc.
+                </p>
+                <p>
+                  <strong>À l’extérieur de l’école :</strong> bibliothèque publique, cinéma, librairie, maison de la culture, monument patrimonial, musée, salle de spectacle, salon du livre, théâtre, etc.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pied de page officiel MEQ -->
+            <div class="pt-2 mt-2 flex items-center justify-between text-[10px] text-slate-600">
+              <span></span>
+              <span class="font-medium">7</span>
+              <span class="font-semibold">Ministère de l’Éducation</span>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 11 : DOCUMENT OFFICIEL MEQ 2 (DISCOURS ET TEXTES — RÉCEPTION) ====================
+      {
+        title: "Les discours et les textes — En posture de réception",
+        category: "Balises MEQ • Page 8",
+        notes: "Faites remarquer aux enseignants la définition officielle du Discours (production langagière dynamique transmise à l'oral) et du Texte (production langagière figée transmise à l'oral ou à l'écrit), ainsi que la répartition précise des 10 discours ou textes minimaux en posture de réception (lecture et écoute).",
+        render: () => `
+          <div class="w-full h-full bg-white text-slate-900 px-5 sm:px-9 py-4 sm:py-5 flex flex-col justify-between overflow-y-auto">
+            <div>
+              <!-- Titre officiel -->
+              <h2 class="font-sans font-bold text-sm sm:text-base text-slate-900 mb-2">Les discours et les textes</h2>
+
+              <!-- Encadré jaune doré officiel : Discours / Texte -->
+              <div class="bg-[#e8b923] px-3.5 py-2 text-slate-900 text-[11px] sm:text-xs leading-snug mb-2 space-y-1">
+                <p>
+                  <strong>Discours :</strong> production langagière dynamique, accompagnée ou non d’éléments modaux, transmise <strong>à l’oral</strong> <em>(ex. : causerie, débat, exposé oral, discussion, improvisation)</em>.
+                </p>
+                <p>
+                  <strong>Texte :</strong> production langagière figée, accompagnée ou non d’éléments modaux, transmise <strong>à l’oral ou à l’écrit</strong> <em>(ex. : article de journal, livre imprimé de toute forme, numéro d’humour, pièce de théâtre)</em>.
+                </p>
+              </div>
+
+              <!-- Paragraphe introductif en gras -->
+              <p class="font-bold text-[11px] sm:text-xs text-slate-900 leading-snug mb-2.5">
+                Les balises représentent un minimum de discours et de textes à faire découvrir et produire chaque année. Tous les jours, afin d’atteindre les visées du programme, les élèves doivent écouter ou lire des discours et des textes variés de même que prendre la parole et écrire.
+              </p>
+
+              <!-- Tableau officiel à 2 colonnes : En posture de réception -->
+              <div class="border border-[#d4a017] grid grid-cols-1 md:grid-cols-2 text-[11px] sm:text-xs">
+                <!-- Colonne 1 : Balises annuelles -->
+                <div class="border-b md:border-b-0 md:border-r border-[#d4a017] flex flex-col">
+                  <div class="bg-[#e8b923] font-bold text-center py-1.5 px-3 text-slate-900 border-b border-[#d4a017]">
+                    Balises annuelles
+                  </div>
+                  <div class="bg-[#f4f1ea] p-3 flex-1 text-slate-900 leading-snug space-y-1.5">
+                    <p class="font-bold text-center text-[#b48307]">En posture de réception (lecture et écoute)</p>
+                    <p class="font-bold text-center">Minimalement 10 discours ou textes par année</p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>Longueur variée (extrait ou texte complet)</li>
+                      <li>Au moins <strong>5</strong> discours ou textes complets</li>
+                      <li>Au moins <strong>6</strong> textes écrits</li>
+                    </ul>
+                    <p class="font-semibold pt-0.5">Genre :</p>
+                    <ul class="list-disc pl-4">
+                      <li>Au moins <strong>5</strong> discours ou textes de <span class="underline">genres</span> différents¹</li>
+                    </ul>
+                    <p class="font-semibold pt-0.5">Provenance :</p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>Au moins <strong>5</strong> discours ou textes issus de la culture québécoise francophone</li>
+                      <li>Au moins <strong>2</strong> discours ou textes issus des cultures des Premières Nations ou des Inuit</li>
+                    </ul>
+                    <p class="font-semibold pt-0.5">Offre de choix :</p>
+                    <ul class="list-disc pl-4">
+                      <li>Au moins <strong>3</strong> discours ou textes choisis par les élèves ou offrant des choix aux élèves</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Colonne 2 : Exemple de planification annuelle -->
+                <div class="flex flex-col">
+                  <div class="bg-[#e8b923] font-bold text-center py-1.5 px-3 text-slate-900 border-b border-[#d4a017]">
+                    Exemple de planification annuelle
+                  </div>
+                  <div class="bg-[#f4f1ea] p-3 flex-1 text-slate-900 leading-snug">
+                    <p class="mb-1.5">
+                      Pour les <strong>10 discours ou textes en réception</strong>, l’enseignante ou l’enseignant pourrait faire un usage pédagogique :
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>D’une chanson en langue française d’un auteur des Premières Nations ou de la nation inuit</li>
+                      <li>D’un poème d’un auteur québécois, <em>au choix de l’élève</em></li>
+                      <li>D’un numéro d’une humoriste québécoise, <em>au choix de l’élève</em></li>
+                      <li>D’un récit policier sous la forme d’un roman d’un auteur québécois, <em>au choix de l’élève</em></li>
+                      <li>D’un film québécois diffusé sur une plateforme québécoise</li>
+                      <li>D’un extrait d’un documentaire d’un auteur québécois</li>
+                      <li>D’un album en langue française d’une autrice autochtone</li>
+                      <li>D’un cahier de règlements d’un jeu de société québécois</li>
+                      <li>D’un menu provenant d’un restaurant du quartier</li>
+                      <li>D’une entrevue avec une autrice québécoise</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Note de bas de page et pied de page officiel MEQ -->
+            <div class="pt-2 mt-2 border-t border-slate-300 flex items-center justify-between text-[10px] text-slate-600">
+              <span>¹ Voir le site <span class="underline text-blue-800">Constellations</span>.</span>
+              <span class="font-medium">8</span>
+              <span class="font-semibold">Ministère de l’Éducation</span>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 12 : DOCUMENT OFFICIEL MEQ 3 (PRODUCTION & CRITÈRES DE SÉLECTION) ====================
+      {
+        title: "En posture de production & Critères de sélection",
+        category: "Balises MEQ • Page 9",
+        notes: "Attirez l'attention sur l'importance de l'offre de choix en posture de production (au moins 3 discours ou textes offrant des choix en matière d'intentions, de genres, de compétences ou de ressources) ainsi que sur les critères de sélection garantissant la qualité et la diversité des œuvres.",
+        render: () => `
+          <div class="w-full h-full bg-white text-slate-900 px-5 sm:px-9 py-4 sm:py-5 flex flex-col justify-between overflow-y-auto">
+            <div>
+              <!-- Tableau officiel à 2 colonnes : En posture de production -->
+              <div class="border border-[#d4a017] grid grid-cols-1 md:grid-cols-2 text-[10.5px] sm:text-[11.5px] mb-3">
+                <!-- Colonne 1 : Balises annuelles -->
+                <div class="border-b md:border-b-0 md:border-r border-[#d4a017] flex flex-col">
+                  <div class="bg-[#e8b923] font-bold text-center py-1.5 px-3 text-slate-900 border-b border-[#d4a017]">
+                    Balises annuelles
+                  </div>
+                  <div class="bg-[#f4f1ea] p-2.5 sm:p-3 flex-1 text-slate-900 leading-snug space-y-1">
+                    <p class="font-bold text-center text-[#b48307]">En posture de production (écriture et prise de parole)</p>
+                    <p class="font-bold text-center">Minimalement 10 discours ou textes par année</p>
+                    <ul class="list-disc pl-4 space-y-0.5">
+                      <li>Longueur variée</li>
+                      <li>Au moins <strong>5</strong> discours ou textes complets</li>
+                      <li>Au moins <strong>6</strong> textes écrits</li>
+                    </ul>
+                    <p class="font-semibold pt-0.5">Genre :</p>
+                    <ul class="list-disc pl-4">
+                      <li>Au moins <strong>5</strong> discours ou textes de <span class="underline">genres</span> différents</li>
+                    </ul>
+                    <p class="font-semibold pt-0.5">Offre de choix :</p>
+                    <ul class="list-disc pl-4">
+                      <li>Au moins <strong>3</strong> discours ou textes offrant aux élèves des choix en matière d’intentions, de genres, de compétences ou de ressources langagières et culturelles</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Colonne 2 : Exemple de planification annuelle -->
+                <div class="flex flex-col">
+                  <div class="bg-[#e8b923] font-bold text-center py-1.5 px-3 text-slate-900 border-b border-[#d4a017]">
+                    Exemple de planification annuelle
+                  </div>
+                  <div class="bg-[#f4f1ea] p-2.5 sm:p-3 flex-1 text-slate-900 leading-snug">
+                    <p class="mb-1">
+                      Pour les <strong>10 discours ou textes en production</strong>, l’enseignante ou l’enseignant pourrait faire un usage pédagogique :
+                    </p>
+                    <ul class="list-disc pl-4 space-y-0.5">
+                      <li>D’une lettre ou d’un courriel d’un genre <em>au choix de l’élève</em></li>
+                      <li>D’un texte d’opinion</li>
+                      <li>D’une annonce publicitaire</li>
+                      <li>D’une bande dessinée dont le sujet serait <em>au choix de l’élève</em></li>
+                      <li>D’une entrée dans le carnet littéraire de l’élève</li>
+                      <li>D’un balado dont le sujet serait <em>au choix de l’élève</em></li>
+                      <li>D’une participation à un concours d’écriture ou d’art oratoire</li>
+                      <li>D’une critique d’un événement culturel <em>au choix de l’élève</em></li>
+                      <li>De la situation initiale d’un récit</li>
+                      <li>D’une recette</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section inférieure : Critères de sélection -->
+              <div class="text-[10.5px] sm:text-[11px] text-slate-900 leading-snug">
+                <p class="mb-2">
+                  Toutes les expériences culturelles, tous les discours et tous les textes ne se valent pas. Dans le cadre du cours de français, langue d’enseignement, il est donc recommandé de prendre certains critères de sélection en compte afin de privilégier des expériences culturelles ainsi que des discours ou des textes qui :
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Colonne gauche : 7 critères généraux -->
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li>Établissent des liens avec les compétences en français, les ressources langagières et culturelles ou d’autres expériences culturelles, discours ou textes;</li>
+                    <li>Tiennent compte des champs d’intérêt et des besoins des élèves;</li>
+                    <li>Enrichissent le bagage langagier et culturel des élèves par l’exposition à des productions ou à des objets culturels;</li>
+                    <li>Développent la sensibilité et l’identité personnelle des élèves et sollicitent leurs pensées critique et créatrice;</li>
+                    <li>Nourrissent le rapport que les élèves entretiennent avec les autres en suscitant l’engagement et l’interaction;</li>
+                    <li>Font évoluer la compréhension et la perception du monde des élèves;</li>
+                    <li>Donnent plus de sens aux apprentissages et soutiennent le plaisir d’apprendre.</li>
+                  </ul>
+
+                  <!-- Colonne droite : En posture de réception -->
+                  <div class="space-y-1">
+                    <p>
+                      Au regard des discours et des textes en posture de réception, il est également important de s’assurer que ces derniers :
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1">
+                      <li>Sont puisés parmi les productions d’une diversité de créatrices et de créateurs, du présent et du passé;</li>
+                      <li>
+                        Se démarquent par la qualité de certains éléments :
+                        <ul class="list-[circle] pl-4 mt-0.5 space-y-0.5">
+                          <li>Contenu du texte <em>(ex. : cadre, intrigue, organisation, personnages, registre de langue, rythme, style d’écriture, validité des propos)</em>;</li>
+                          <li>Sujets abordés et valeurs promues;</li>
+                          <li>Adéquation entre l’intention pédagogique, la difficulté du texte et les caractéristiques de l’élève;</li>
+                          <li>Présentation matérielle <em>(ex. : support, mise en page, typographie)</em> et autres éléments modaux (visuels, sonores ou cinétiques).</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pied de page officiel MEQ -->
+            <div class="pt-1.5 mt-1.5 flex items-center justify-between text-[10px] text-slate-600">
+              <span></span>
+              <span class="font-medium">9</span>
+              <span class="font-semibold">Ministère de l’Éducation</span>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== SLIDE 13 : VRAI OU FAUX INTERACTIF ====================
+      {
+        title: "Activité 1 : Vrai ou Faux ?",
+        category: "Validation • Vrai ou Faux",
+        notes: "Animez ce Vrai ou Faux en plénière avec les enseignants : demandez-leur de lever le pouce vers le haut (Vrai) ou vers le bas (Faux) avant de cliquer sur la réponse pour dévoiler la rétroaction officielle !",
+        render: () => {
+          const answeredCount = Object.keys(tfUserAnswers).length;
+          const correctCount = tfQuestions.filter(q => tfUserAnswers[q.id] === q.answer).length;
+
+          return `
+          <div class="w-full h-full bg-slate-50 p-5 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            <!-- En-tête -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Activité interactive • Réflexes pédagogiques</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-3xl text-slate-900">Vrai ou Faux ? Testez vos repères</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-800 font-display font-bold text-xs sm:text-sm">
+                  Score : ${correctCount} / ${tfQuestions.length}
+                </span>
+                ${answeredCount > 0 ? `<button onclick="resetTF()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">Réinitialiser</button>` : ''}
+              </div>
+            </div>
+
+            <!-- Liste des 6 affirmations -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 my-auto py-3">
+              ${tfQuestions.map((item, idx) => {
+                const userAns = tfUserAnswers[item.id];
+                const hasAnswered = userAns !== undefined;
+                const isCorrect = userAns === item.answer;
+
+                return `
+                  <div class="bg-white rounded-2xl p-4 border ${hasAnswered ? (isCorrect ? 'border-emerald-400 bg-emerald-50/30' : 'border-rose-400 bg-rose-50/30') : 'border-slate-200'} shadow-sm flex flex-col justify-between transition">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                      <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
+                        <span class="text-indigo-600 font-extrabold mr-1">${idx + 1}.</span> ${item.statement}
+                      </p>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="answerTF(${item.id}, true)"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                            hasAnswered && userAns === true
+                              ? (item.answer === true ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white')
+                              : 'bg-slate-100 hover:bg-emerald-100 text-slate-700'
+                          }">
+                          Vrai
+                        </button>
+                        <button onclick="answerTF(${item.id}, false)"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                            hasAnswered && userAns === false
+                              ? (item.answer === false ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white')
+                              : 'bg-slate-100 hover:bg-rose-100 text-slate-700'
+                          }">
+                          Faux
+                        </button>
+                      </div>
+                    </div>
+
+                    ${hasAnswered ? `
+                      <div class="text-xs p-2.5 rounded-xl ${isCorrect ? 'bg-emerald-100/80 text-emerald-900' : 'bg-rose-100/80 text-rose-900'} leading-relaxed">
+                        <strong>${isCorrect ? '✅ Bravo !' : '💡 Nuance :'}</strong> ${item.explanation}
+                      </div>
+                    ` : `
+                      <div class="text-[11px] text-slate-400 italic">Cliquez sur Vrai ou Faux pour vérifier</div>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          `;
+        }
+      },
+
+      // ==================== SLIDE 11 : QUIZ QCM & CONCLUSION ====================
+      {
+        title: "Activité 2 : Quiz de mises en situation & Bilan",
+        category: "Validation • Quiz final",
+        notes: "Terminez la formation avec ces 4 mises en situation concrètes. Invitez les enseignants à discuter en dyades avant de valider chaque choix !",
+        render: () => {
+          const answeredCount = Object.keys(mcqUserAnswers).length;
+          const score = mcqQuestions.filter((q, idx) => mcqUserAnswers[idx] === q.correct).length;
+
+          return `
+          <div class="w-full h-full bg-gradient-to-br from-slate-50 to-indigo-50/60 p-5 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            <!-- En-tête -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Activité finale • Mises en situation</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-3xl text-slate-900">Quiz éclair de l'équipe-école</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3.5 py-1.5 rounded-xl bg-purple-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm">
+                  Résultat : ${score} / ${mcqQuestions.length}
+                </span>
+                ${answeredCount > 0 ? `<button onclick="resetMCQ()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">Recommencer</button>` : ''}
+              </div>
+            </div>
+
+            <!-- 4 Questions QCM -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto py-3">
+              ${mcqQuestions.map((item, qIdx) => {
+                const selected = mcqUserAnswers[qIdx];
+                const isDone = selected !== undefined;
+
+                return `
+                  <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900 mb-2.5 leading-snug">${item.q}</h3>
+                      <div class="space-y-1.5">
+                        ${item.options.map((opt, optIdx) => {
+                          let btnStyle = "bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-700";
+                          if (isDone) {
+                            if (optIdx === item.correct) {
+                              btnStyle = "bg-emerald-100 border-emerald-500 text-emerald-950 font-semibold";
+                            } else if (optIdx === selected) {
+                              btnStyle = "bg-rose-100 border-rose-500 text-rose-950";
+                            } else {
+                              btnStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-70";
+                            }
+                          }
+                          return `
+                            <button onclick="answerMCQ(${qIdx}, ${optIdx})"
+                              class="w-full text-left px-3 py-2 rounded-xl border text-xs transition cursor-pointer ${btnStyle}">
+                              ${opt}
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+
+                    ${isDone ? `
+                      <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] sm:text-xs text-slate-700">
+                        ${selected === item.correct ? '🎉 ' : '📌 '} ${item.feedback}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Bandeau de clôture de l'agent multiplicateur -->
+            <div class="bg-slate-900 text-white rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🚀</span>
+                <p class="text-xs sm:text-sm text-slate-200">
+                  <strong>Message clé :</strong> La culture oriente notre planification et l'intention explicite donne du sens à chaque situation de communication !
+                </p>
+              </div>
+              <button onclick="goToSlide(0)" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer">
+                ↺ Retour au début
+              </button>
+            </div>
+          </div>
+          `;
+        }
+      }
+    ];
+
+    // ==================== FONCTIONS DE NAVIGATION & RENDU ====================
+
+    function renderSlide() {
+      const slide = slides[currentSlide];
+      const container = document.getElementById('slideContent');
+      
+      // Injection avec animation fluide
+      container.innerHTML = `<div class="w-full h-full flex-1 flex flex-col slide-enter">${slide.render()}</div>`;
+
+      // Mise à jour de l'en-tête
+      document.getElementById('headerSlideSubtitle').textContent = `Diapositive ${currentSlide + 1} sur ${slides.length} — ${slide.title}`;
+      document.getElementById('notesSlideLabel').textContent = `Diapositive ${currentSlide + 1} : ${slide.title}`;
+      document.getElementById('speakerNotesText').textContent = slide.notes;
+
+      // État des boutons Précédent / Suivant
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      document.getElementById('btnNext').disabled = currentSlide === slides.length - 1;
+
+      // Mise à jour des indicateurs de pagination
+      renderDots();
+    }
+
+    function renderDots() {
+      const dotsContainer = document.getElementById('slideDotsContainer');
+      dotsContainer.innerHTML = slides.map((s, idx) => {
+        const active = idx === currentSlide;
+        return `
+          <button onclick="goToSlide(${idx})" title="${idx + 1}. ${s.title}"
+            class="h-2.5 rounded-full transition-all cursor-pointer shrink-0 ${
+              active ? 'w-8 bg-indigo-500' : 'w-2.5 bg-slate-600 hover:bg-slate-400'
+            }">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlide = index;
+        renderSlide();
+        document.getElementById('gridOverviewModal').classList.add('hidden');
+      }
+    }
+
+    // ==================== OUTILS DU STUDIO CANVA ====================
+
+    function toggleSpeakerNotes() {
+      showNotes = !showNotes;
+      const panel = document.getElementById('speakerNotesPanel');
+      const btn = document.getElementById('btnSpeakerNotes');
+      if (showNotes) {
+        panel.classList.remove('hidden');
+        btn.classList.add('ring-2', 'ring-amber-400');
+      } else {
+        panel.classList.add('hidden');
+        btn.classList.remove('ring-2', 'ring-amber-400');
+      }
+    }
+
+    function toggleStudioTheme() {
+      isDarkStudio = !isDarkStudio;
+      const body = document.getElementById('appBody');
+      if (isDarkStudio) {
+        body.classList.remove('bg-slate-200');
+        body.classList.add('bg-slate-900');
+      } else {
+        body.classList.remove('bg-slate-900');
+        body.classList.add('bg-slate-200');
+      }
+    }
+
+    function toggleGridOverview() {
+      const modal = document.getElementById('gridOverviewModal');
+      const container = document.getElementById('gridCardsContainer');
+      const isHidden = modal.classList.contains('hidden');
+
+      if (isHidden) {
+        container.innerHTML = slides.map((s, idx) => `
+          <button onclick="goToSlide(${idx})"
+            class="text-left p-4 rounded-2xl border transition cursor-pointer flex flex-col justify-between ${
+              idx === currentSlide
+                ? 'bg-indigo-950/80 border-indigo-400 ring-2 ring-indigo-500/40'
+                : 'bg-slate-900 border-slate-800 hover:border-slate-600'
+            }">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-indigo-300 text-xs font-bold">Page ${idx + 1}</span>
+                <span class="text-[11px] text-slate-400">${s.category}</span>
+              </div>
+              <h3 class="font-display font-bold text-white text-base mb-1.5">${s.title}</h3>
+              <p class="text-xs text-slate-400 line-clamp-2">${s.notes}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-800 text-xs font-semibold text-indigo-400">
+              Ouvrir cette diapositive →
+            </div>
+          </button>
+        `).join('');
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ==================== MODALES INTERACTIVES DES 2 DOCUMENTS ====================
+
+    function openSchemaDetail(key) {
+      const details = {
+        banner: {
+          badge: "Concept central",
+          title: "Intention de communication",
+          body: `<p>C'est le point de départ de toute démarche en français : <strong>« Pourquoi j'entre en contact avec quelqu'un ? »</strong></p>
+                 <p>Elle s'articule autour de deux axes indissociables : les <strong>intentions de communication</strong> et la <strong>situation de communication</strong>.</p>`
+        },
+        intentions: {
+          badge: "Branche 1",
+          title: "Intentions de communication",
+          body: `<p>Le programme distingue <strong>3 intentions générales</strong> qui se déclinent en <strong>intentions spécifiques</strong> (par exemple : <em>prédire</em>, s'informer, convaincre, divertir).</p>
+                 <p>💡 <strong>En classe :</strong> On enseigne explicitement ces intentions à partir des besoins des élèves, et on peut réexploiter un même album avec une intention nouvelle !</p>`
+        },
+        situation: {
+          badge: "Branche 2",
+          title: "Situation de communication",
+          body: `<p>Toute intention prend forme dans une situation précise composée de trois paramètres fondamentaux : l'<strong>énonciatrice ou l'énonciateur</strong>, le <strong>destinataire</strong> et le <strong>contexte</strong>.</p>`
+        },
+        enonciateur: {
+          badge: "Paramètre 1",
+          title: "Énonciatrice ou énonciateur (l'auteur)",
+          body: `<p>• <strong>En posture de production (l'élève écrit ou parle) :</strong> L'élève doit <em>se connaître</em> pour bien formuler son discours et affirmer son intention.</p>
+                 <p>• <strong>En posture de réception (l'élève lit ou écoute) :</strong> L'élève gagne à <em>connaître l'auteur</em> pour mieux comprendre ses choix.</p>`
+        },
+        destinataire: {
+          badge: "Paramètre 2",
+          title: "Destinataire (celui qui reçoit le message)",
+          body: `<p>• <strong>En posture de production :</strong> Bien connaître la personne à qui l'on écrit ou à qui l'on s'adresse pour adapter son registre et ses arguments.</p>
+                 <p>• <strong>En posture de réception :</strong> Se connaître soi-même comme destinataire pour raffiner ses choix d'interprétation.</p>`
+        },
+        contexte: {
+          badge: "Paramètre 3",
+          title: "Contexte de communication",
+          body: `<p>Le contexte précise selon quelle modalité l'élève agit face au discours ou au texte : en <strong>réception</strong>, en <strong>production</strong> ou lors d'une <strong>interaction</strong>.</p>`
+        },
+        reception: {
+          badge: "Modalité du contexte",
+          title: "En posture de réception",
+          body: `<p>Correspond aux activités de <strong>lecture</strong> (écrit) et d'<strong>écoute</strong> (oral). L'élève mobilise son intention pour construire le sens du message reçu.</p>`
+        },
+        production: {
+          badge: "Modalité du contexte",
+          title: "En posture de production",
+          body: `<p>Correspond aux activités d'<strong>écriture</strong> (écrit) et de <strong>prise de parole</strong> (oral). L'élève planifie et ajuste son message en fonction de son destinataire.</p>`
+        },
+        interaction: {
+          badge: "Modalité du contexte",
+          title: "Lors d’une interaction",
+          body: `<p>⚠️ <strong>Repère essentiel :</strong> Dans le programme actualisé, l'interaction s'exerce <strong>uniquement à l'oral</strong> (causerie, débat, discussion en direct où les rôles d'énonciateur et de destinataire alternent).</p>`
+        }
+      };
+
+      const item = details[key];
+      if (!item) return;
+      document.getElementById('detailModalBadge').textContent = item.badge;
+      document.getElementById('detailModalTitle').textContent = item.title;
+      document.getElementById('detailModalBody').innerHTML = item.body;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function openExpDetail(step) {
+      const details = {
+        film: {
+          badge: "Œuvre culturelle québécoise",
+          title: "Visionnement du film : La guerre des tuques",
+          body: `<p>Un monument du patrimoine cinématographique québécois utilisé ici non pas comme une simple récompense vidéo, mais comme une <strong>véritable expérience culturelle</strong> articulée en 3 temps pour <em>comprendre une notion et une situation</em> (la gestion des conflits).</p>`
+        },
+        avant: {
+          badge: "Temps 1 • AVANT",
+          title: "Préparer l'horizon d'attente et tisser des liens",
+          body: `<p>Avant le visionnement, l'enseignant active les réflexions autour de la célèbre réplique : <em>« La guerre, la guerre, c'est pas une raison pour se faire mal! »</em></p>
+                 <p>On met le film en réseau avec des albums jeunesse sur le même thème (<strong>La Brouille</strong>, <strong>Copains comme cochons</strong>, <strong>L'Ennemi</strong>) et on visionne la <strong>bande-annonce pédagogique</strong> pour formuler des prédictions.</p>`
+        },
+        pendant: {
+          badge: "Temps 2 • PENDANT (Intention)",
+          title: "Donner une intention claire d'écoute et d'observation",
+          body: `<p>Pendant le film, les élèves ont une mission précise guidée par deux questions et le symbole du <strong>feu de circulation</strong> (vert → jaune → rouge) :</p>
+                 <p>1. Quels moments font en sorte que le conflit devient de plus en plus sérieux ?</p>
+                 <p>2. À quels moments les personnages auraient-ils pu faire un autre choix pour mettre fin au conflit ?</p>`
+        },
+        apres: {
+          badge: "Temps 3 • APRÈS",
+          title: "Objectiver, créer et comparer",
+          body: `<p>• <strong>Ligne du temps vert-jaune-rouge :</strong> Retracer l'escalade du conflit et les points de bascule.</p>
+                 <p>• <strong>Écriture créative (« Si seulement... ») :</strong> Imaginer un autre choix posé par un personnage pour éviter le drame.</p>
+                 <p>• <strong>Comparaison culturelle :</strong> Comparer avec l'adaptation animée (<em>La Guerre des Tuques 3D</em> / <em>Et Guy-la-lune</em>).</p>`
+        },
+        paroles: {
+          badge: "Temps 3 • APRÈS (Chanson)",
+          title: "Explorer les paroles de la chanson thème",
+          body: `<p>L'expérience se prolonge par l'écoute et la lecture des <strong>paroles</strong> de la chanson emblématique (<em>L'amour a pris le contrôle</em>), permettant de lier la musique, la poésie et le message humain de l'œuvre.</p>`
+        }
+      };
+
+      const item = details[step];
+      if (!item) return;
+      document.getElementById('detailModalBadge').textContent = item.badge;
+      document.getElementById('detailModalTitle').textContent = item.title;
+      document.getElementById('detailModalBody').innerHTML = item.body;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // ==================== LOGIQUE DES QUIZ ====================
+
+    function answerTF(id, value) {
+      tfUserAnswers[id] = value;
+      renderSlide();
+    }
+
+    function resetTF() {
+      for (const k in tfUserAnswers) delete tfUserAnswers[k];
+      renderSlide();
+    }
+
+    function answerMCQ(qIdx, optIdx) {
+      mcqUserAnswers[qIdx] = optIdx;
+      renderSlide();
+    }
+
+    function resetMCQ() {
+      for (const k in mcqUserAnswers) delete mcqUserAnswers[k];
+      renderSlide();
+    }
+
+    // ==================== CLAVIER & GESTES TACTILES ====================
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('detailModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeDetailModal();
+        return;
+      }
+      if (!document.getElementById('gridOverviewModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') toggleGridOverview();
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        // Éviter le défilement si on est sur un bouton
+        if (document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          nextSlide();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Support du balayage tactile (Swipe gauche/droite sur mobile et tablette)
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const stage = document.getElementById('slideStage');
+
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSlide();
+    });
+  </script>
+</body>
+</html>
